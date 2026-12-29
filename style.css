@@ -16,11 +16,11 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 15px 50px;
-
     background-color: #130d24;
     border-bottom: 1px solid #38245c;
+    position: relative;
+    overflow: visible;
 }
 
 /* Logo */
@@ -29,7 +29,11 @@ body {
     width: auto;
 }
 
-/* Navigation links */
+/* Main menu */
+.nav-menu > summary {
+    display: none;
+}
+
 .nav-links {
     display: flex;
     align-items: center;
@@ -53,12 +57,11 @@ body {
     background: linear-gradient(135deg, #7b2cff, #00cfff);
     color: white;
     text-decoration: none;
-
     padding: 12px 24px;
     border-radius: 8px;
-
     font-weight: bold;
     transition: 0.3s;
+    white-space: nowrap;
 }
 
 .play-button:hover {
@@ -66,92 +69,7 @@ body {
     box-shadow: 0 0 18px #7b2cff;
 }
 
-
-
-/* Navbar dropdown */
-.navbar {
-    position: relative;
-    overflow: visible;
-}
-
-.dropdown {
-    position: relative;
-}
-
-.dropdown-menu {
-    display: none;
-    position: absolute;
-    top: calc(100% + 15px);
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: 220px;
-    padding: 10px;
-
-    background: #171027;
-    border: 1px solid #49316d;
-    border-radius: 12px;
-
-    list-style: none;
-    z-index: 9999;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
-.dropdown:hover .dropdown-menu,
-.dropdown:focus-within .dropdown-menu {
-    display: block;
-}
-
-.dropdown-menu a {
-    display: block;
-    padding: 12px;
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
-}
-
-.dropdown-menu a:hover {
-    background: #30204d;
-    color: #00e5ff;
-}
-
-/* RESPONSIVE NAVBAR */
-
-.navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    overflow: visible;
-}
-
-/* Logo */
-
-.logo img {
-    height: 55px;
-    width: auto;
-}
-
-/* Main menu */
-
-.nav-menu > summary {
-    display: none;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    list-style: none;
-}
-
-.nav-links a {
-    color: white;
-    text-decoration: none;
-}
-
 /* Projects dropdown */
-
 .dropdown {
     position: relative;
 }
@@ -169,15 +87,17 @@ body {
 .dropdown-menu {
     display: none;
     position: absolute;
-    top: 100%;
-    left: 0;
-    width: 210px;
+    top: calc(100% + 15px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
     padding: 10px;
     background: #171027;
     border: 1px solid #49316d;
-    border-radius: 10px;
+    border-radius: 12px;
     list-style: none;
-    z-index: 1000;
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .dropdown[open] .dropdown-menu {
@@ -195,39 +115,40 @@ body {
     color: #00e5ff;
 }
 
-/* PHONE NAVIGATION */
-
+/* Phone navigation */
 @media (max-width: 768px) {
 
     .navbar {
         padding: 12px 18px;
-        gap: 12px;
+        gap: 10px;
     }
 
-    /* Show Menu dropdown */
+    .logo img {
+        height: 42px;
+    }
 
+    /* Show Menu button */
     .nav-menu > summary {
         display: block;
         color: white;
         cursor: pointer;
         list-style: none;
-        padding: 10px;
+        padding: 10px 14px;
         border: 1px solid #49316d;
         border-radius: 8px;
+        white-space: nowrap;
     }
 
     .nav-menu > summary::-webkit-details-marker {
         display: none;
     }
 
-    /* Hide links until Menu is opened */
-
+    /* Hide links until Menu opens */
     .nav-menu:not([open]) > .nav-links {
         display: none;
     }
 
-    /* Dropdown panel */
-
+    /* Mobile dropdown panel */
     .nav-menu[open] > .nav-links {
         display: flex;
         flex-direction: column;
@@ -252,22 +173,18 @@ body {
     }
 
     /* Projects dropdown on phone */
-
     .dropdown-menu {
         position: static;
+        transform: none;
         width: 100%;
         margin-top: 5px;
         box-shadow: none;
         background: #211735;
     }
 
+    /* Keep Play Now visible */
     .play-button {
         padding: 10px 13px;
         font-size: 12px;
-        white-space: nowrap;
-    }
-
-    .logo img {
-        height: 42px;
     }
 }
