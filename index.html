@@ -1,35 +1,59 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Luminescent Network</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <header>
-        <nav class="navbar">
-             <div class="logo">
+
+<header>
+    <nav class="navbar">
+
+        <!-- Logo -->
+        <div class="logo">
             <img src="assets/logo.png" alt="Luminescent Network">
         </div>
+
+        <!-- Navigation menu -->
+        <details class="nav-menu">
+
+            <summary>Menu <span>⌄</span></summary>
+
             <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#games">Games</a></li>
-        <li class="dropdown">
-    <a href="#projects">Projects ▾</a>
 
-    <ul class="dropdown-menu">
-        <li><a href="pages/projects/corewars.html">Voxelieforge</a></li>
-        <li><a href="pages/projects/skygen.html">Luminescent Games</a></li>
-        <li><a href="pages/projects/racing-world.html">Quantum essential</a></li>
-    </ul>
-</li>
-        <li><a href="#team">Team</a></li>
-        <li><a href="#support">Support</a></li>
-    </ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#games">Games</a></li>
 
-    <a href="#play" class="play-button">Play Now</a>
-        </nav>
-    </header>
+                <!-- Projects dropdown -->
+                <li>
+                    <details class="dropdown">
+                        <summary>Projects <span>⌄</span></summary>
+
+                        <ul class="dropdown-menu">
+                            <li><a href="pages/projects/corewars.html">VoxelieForge</a></li>
+                            <li><a href="pages/projects/skygen.html">Luminescent Games</a></li>
+                            <li><a href="pages/projects/racing-world.html">Quantum Essential</a></li>
+                        </ul>
+                    </details>
+                </li>
+
+                <li><a href="#team">Team</a></li>
+                <li><a href="#support">Support</a></li>
+
+            </ul>
+
+        </details>
+
+        <!-- Play button stays outside the menu -->
+        <a href="#play" class="play-button">Play Now</a>
+
+    </nav>
+</header>
+
 </body>
 </html>

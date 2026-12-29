@@ -114,3 +114,160 @@ body {
     background: #30204d;
     color: #00e5ff;
 }
+
+/* RESPONSIVE NAVBAR */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: visible;
+}
+
+/* Logo */
+
+.logo img {
+    height: 55px;
+    width: auto;
+}
+
+/* Main menu */
+
+.nav-menu > summary {
+    display: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Projects dropdown */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown > summary {
+    color: white;
+    cursor: pointer;
+    list-style: none;
+}
+
+.dropdown > summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 210px;
+    padding: 10px;
+    background: #171027;
+    border: 1px solid #49316d;
+    border-radius: 10px;
+    list-style: none;
+    z-index: 1000;
+}
+
+.dropdown[open] .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.dropdown-menu a:hover {
+    background: #30204d;
+    color: #00e5ff;
+}
+
+/* PHONE NAVIGATION */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 12px 18px;
+        gap: 12px;
+    }
+
+    /* Show Menu dropdown */
+
+    .nav-menu > summary {
+        display: block;
+        color: white;
+        cursor: pointer;
+        list-style: none;
+        padding: 10px;
+        border: 1px solid #49316d;
+        border-radius: 8px;
+    }
+
+    .nav-menu > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    /* Hide links until Menu is opened */
+
+    .nav-menu:not([open]) > .nav-links {
+        display: none;
+    }
+
+    /* Dropdown panel */
+
+    .nav-menu[open] > .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 12px;
+        right: 12px;
+        padding: 12px;
+        gap: 0;
+        background: #171027;
+        border: 1px solid #49316d;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        z-index: 1000;
+    }
+
+    .nav-links > li > a,
+    .dropdown > summary {
+        display: block;
+        padding: 13px;
+    }
+
+    /* Projects dropdown on phone */
+
+    .dropdown-menu {
+        position: static;
+        width: 100%;
+        margin-top: 5px;
+        box-shadow: none;
+        background: #211735;
+    }
+
+    .play-button {
+        padding: 10px 13px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .logo img {
+        height: 42px;
+    }
+}
